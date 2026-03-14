@@ -1,0 +1,445 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import { Clock, MapPin, Heart } from "lucide-react";
+import {
+  SiCplusplus, SiPython, SiPostgresql, SiNumpy, SiPandas,
+  SiScikitlearn, SiPytorch, SiLangchain, SiFastapi, SiRedis,
+  SiDocker, SiGit, SiGithub
+} from "react-icons/si";
+import { TbSql } from "react-icons/tb";
+import { FaAws } from "react-icons/fa";
+
+const SectionHeader = ({ title }: { title: string }) => (
+  <div className="relative inline-flex items-center text-white font-bold text-sm mb-4">
+    <div className="absolute left-0 top-0 w-1.5 h-1.5 border-t-2 border-l-2 border-[#52525B]"></div>
+    <div className="absolute left-0 bottom-0 w-1.5 h-1.5 border-b-2 border-l-2 border-[#52525B]"></div>
+    <div className="absolute right-0 top-0 w-1.5 h-1.5 border-t-2 border-r-2 border-[#52525B]"></div>
+    <div className="absolute right-0 bottom-0 w-1.5 h-1.5 border-b-2 border-r-2 border-[#52525B]"></div>
+    <span className="px-3 py-1 font-sans">{title}</span>
+  </div>
+);
+
+export default function Home() {
+  const [activeTab, setActiveTab] = useState("All");
+  const tabs = ["All", "Experience", "Education", "Certifications", "Hackathons", "Projects", "Blogs"];
+
+  const [currentTime, setCurrentTime] = useState("");
+  useEffect(() => {
+    const format = () => {
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = now.getMinutes().toString().padStart(2, "0");
+      const seconds = now.getSeconds().toString().padStart(2, "0");
+      const ampm = hours >= 12 ? "pm" : "am";
+      const h12 = hours % 12 || 12;
+      setCurrentTime(`${h12}:${minutes}:${seconds} ${ampm}`);
+    };
+    format();
+    const id = setInterval(format, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <main className="w-full pb-10">
+      {/* Hero Section */}
+      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8 text-center sm:text-left">
+        <div className="relative w-[120px] h-[120px] shrink-0 rounded-[20px] overflow-hidden border border-[#232326] shadow-xl">
+          <Image
+            src="/avatar.png"
+            alt="Vishal Saini"
+            fill
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-col gap-1 mt-2 items-center sm:items-start">
+          <h1 className="text-[22px] font-bold flex items-center gap-2">
+            Vishal Saini <span className="text-xl">💪</span>
+          </h1>
+          <p className="text-[#a1a1aa] font-mono text-sm mb-1">@its_Vish</p>
+          <div className="flex items-center gap-3 text-[#a1a1aa] font-mono text-xs">
+            <div className="flex flex-row items-center gap-1">
+              <MapPin size={12} /> India
+            </div>
+            <span>·</span>
+            <div className="flex flex-row items-center gap-1">
+              <Clock size={12} /> {currentTime || "--:--:-- --"}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-4 text-[#a1a1aa] mb-8 leading-relaxed text-sm">
+        <p>
+          Hey! I&apos;m an <strong className="text-white font-medium">AI/ML Engineer</strong> who loves turning research into real products. I work with <strong className="text-white font-medium inline-flex items-center gap-1">🔥 PyTorch</strong> and <strong className="text-white font-medium">Scikit-Learn</strong> to build and train models, and I&apos;m deep into <strong className="text-white font-medium">LangChain</strong> &amp; <strong className="text-white font-medium">RAG</strong> pipelines for production-grade AI agents.
+        </p>
+        <p>
+          On the backend I ship fast, scalable APIs with <strong className="text-white font-medium inline-flex items-center gap-1">⚡ FastAPI</strong> backed by <strong className="text-white font-medium">PostgreSQL</strong> and <strong className="text-white font-medium">Redis</strong>, deployed on <strong className="text-white font-medium inline-flex items-center gap-1">☁️ AWS</strong> via <strong className="text-white font-medium">Docker</strong>. I write clean <strong className="text-white font-medium">Python</strong> and <strong className="text-white font-medium">C++</strong>, wrangle data with <strong className="text-white font-medium">NumPy &amp; Pandas</strong>, and live on the <strong className="text-white font-medium">_ terminal</strong> most of the day.
+        </p>
+      </div>
+
+      {/* Buttons */}
+      <div className="flex items-center gap-4 mb-12 justify-center sm:justify-start">
+        <button className="flex items-center gap-2 bg-[#232326] px-4 py-1.5 rounded-lg text-xs font-semibold hover:opacity-80 transition-opacity border-t border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+          <svg className="w-3.5 h-3.5 text-[#a1a1aa]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
+          Twitter Dm
+        </button>
+        <span className="text-[#a1a1aa] font-sans text-xs font-bold tracking-widest">OR</span>
+        <a
+          href="mailto:vishalsaini160204@gmail.com"
+          className="flex items-center gap-2 bg-[#232326] px-4 py-1.5 rounded-lg text-xs font-semibold hover:opacity-80 transition-opacity border-t border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+        >
+          <svg className="w-3.5 h-3.5 text-[#a1a1aa]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          Email Me
+        </a>
+        <div className="h-4 w-px bg-[#303033] mx-1"></div>
+        <a
+          href="https://github.com/itsVish16"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-row items-center gap-2 bg-[#232326] p-1.5 rounded-lg hover:opacity-80 transition-opacity border-t border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+        >
+          <svg className="w-4 h-4 text-[#a1a1aa]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd"></path></svg>
+        </a>
+        <button className="flex flex-row items-center gap-2 bg-[#232326] p-1.5 rounded-lg hover:opacity-80 transition-opacity border-t border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+          <svg className="w-4 h-4 text-[#a1a1aa]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        </button>
+      </div>
+
+      {/* Skills Section */}
+      <div className="mb-12">
+        <SectionHeader title="My Skills" />
+        <div className="flex flex-wrap gap-2.5 mt-2">
+          {([
+            { label: "C++", Icon: SiCplusplus, color: "#00599C" },
+            { label: "Python", Icon: SiPython, color: "#3776AB" },
+            { label: "SQL", Icon: TbSql, color: "#e38c00" },
+            { label: "Machine Learning", Icon: null, color: "#a78bfa" },
+            { label: "Deep Learning", Icon: null, color: "#f472b6" },
+            { label: "NumPy", Icon: SiNumpy, color: "#4DABCF" },
+            { label: "Pandas", Icon: SiPandas, color: "#130654" },
+            { label: "Scikit-Learn", Icon: SiScikitlearn, color: "#F7931E" },
+            { label: "PyTorch", Icon: SiPytorch, color: "#EE4C2C" },
+            { label: "RAG", Icon: null, color: "#34d399" },
+            { label: "LangChain", Icon: SiLangchain, color: "#1C3C3C" },
+            { label: "FastAPI", Icon: SiFastapi, color: "#009688" },
+            { label: "PostgreSQL", Icon: SiPostgresql, color: "#336791" },
+            { label: "Redis", Icon: SiRedis, color: "#DC382D" },
+            { label: "AWS", Icon: FaAws, color: "#FF9900" },
+            { label: "Docker", Icon: SiDocker, color: "#2496ED" },
+            { label: "Git", Icon: SiGit, color: "#F05032" },
+            { label: "GitHub", Icon: SiGithub, color: "#ffffff" },
+          ] as { label: string; Icon: React.ElementType | null; color: string }[]).map(({ label, Icon, color }) => (
+            <div
+              key={label}
+              className="flex flex-row items-center gap-1.5 text-xs font-medium text-white px-3 py-1.5 rounded-full border border-[#232326] hover:border-[#52525B] transition-colors"
+              style={{ backgroundColor: "#111111" }}
+            >
+              {Icon && <Icon style={{ color }} className="w-3.5 h-3.5 shrink-0" />}
+              {label}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Filter Menu */}
+      <div className="mb-12 flex flex-wrap gap-2 border-b border-dashed border-[#232326] pb-6">
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${activeTab === tab
+                ? "bg-white text-black"
+                : "bg-[#111111] text-[#a1a1aa] hover:bg-[#232326] hover:text-white border border-[#232326]"
+              }`}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+
+      {(activeTab === "All" || activeTab === "Experience") && (
+        <div className="mb-12">
+          {/* Work Experience Section */}
+          <SectionHeader title="Work Experience" />
+          <div className="mt-2 border border-dashed border-[#232326] p-4 sm:p-5 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-[#161618] rounded-lg border border-[#232326] flex items-center justify-center shrink-0">
+                <span className="text-xl">🏔️</span>
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-white font-medium text-[15px] hover:underline underline-offset-4 decoration-[#52525B]">Brudite Private Limited</h3>
+                  <span className="text-[#52525B] text-xs">↗</span>
+                  <span className="bg-[#052e16] text-[#22c55e] text-[10px] px-2 py-0.5 rounded-full border border-[#14532d] flex items-center gap-1.5 font-medium">
+                    <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full"></span> Ongoing
+                  </span>
+                </div>
+                <p className="text-[#a1a1aa] text-sm mt-0.5">Associate intern</p>
+              </div>
+            </div>
+            <div className="text-left sm:text-right font-mono text-xs text-[#a1a1aa] flex flex-col gap-1 sm:gap-0.5 pl-16 sm:pl-0">
+              <p>Present</p>
+              <p>India</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {(activeTab === "All" || activeTab === "Education") && (
+        <div className="mb-12">
+          {/* Education Section */}
+          <SectionHeader title="Education" />
+          <div className="mt-2 border border-dashed border-[#232326] p-4 sm:p-5 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-[#161618] rounded-lg border border-[#232326] flex items-center justify-center shrink-0">
+                <span className="text-xl">🎓</span>
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-white font-medium text-[15px] hover:underline underline-offset-4 decoration-[#52525B]">Arya College of Engineering</h3>
+                </div>
+                <p className="text-[#a1a1aa] text-sm mt-0.5">B.Tech</p>
+              </div>
+            </div>
+            <div className="text-left sm:text-right font-mono text-xs text-[#a1a1aa] flex flex-col gap-1 sm:gap-0.5 pl-16 sm:pl-0">
+              <p>Jaipur</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {(activeTab === "All" || activeTab === "Certifications") && (
+        <div className="mb-12">
+          {/* Certifications Section */}
+          <SectionHeader title="Certifications" />
+          <div className="flex flex-col gap-4 mt-2">
+            {([
+              {
+                title: "Mathematics for Machine Learning",
+                org: "DeepLearning.AI",
+                issued: "2024",
+                verifyUrl: "https://learn.deeplearning.ai/certificates/01cd2178-0811-4b2c-bf6a-31fc4609e730?usp=sharing",
+                image: "/maths_ml_certificate.png",
+              },
+              {
+                title: "Machine Learning Specialization",
+                org: "DeepLearning.AI",
+                issued: "2024",
+                verifyUrl: "https://learn.deeplearning.ai/certificates/74dde174-de37-40e8-a66e-49ce0d2dad0b?usp=sharing",
+                image: "/ml_certificate.png",
+              },
+              {
+                title: "Deep Learning Specialization",
+                org: "DeepLearning.AI",
+                issued: "2024",
+                verifyUrl: "https://coursera.org/verify/",
+                image: null,
+              },
+            ] as { title: string; org: string; issued: string; verifyUrl: string; image: string | null }[]).map((cert, index) => (
+              <a
+                key={index}
+                href={cert.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-dashed border-[#232326] rounded-xl overflow-hidden flex flex-col transition-colors hover:bg-[#111111]/50 hover:border-[#52525B] cursor-pointer group"
+              >
+                {/* Certificate Image Preview */}
+                {cert.image ? (
+                  <div className="relative w-full h-40 bg-[#0d0d0d] overflow-hidden border-b border-dashed border-[#232326]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                      onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="text-white text-xs font-semibold bg-black/50 px-3 py-1 rounded-full">View Certificate ↗</span>
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* Card Body */}
+                <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    {!cert.image && (
+                      <div className="w-12 h-12 bg-[#161618] rounded-lg border border-[#232326] flex items-center justify-center shrink-0">
+                        <span className="text-xl">📜</span>
+                      </div>
+                    )}
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">{cert.title}</h3>
+                        <span className="text-[#52525B] text-xs opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+                      </div>
+                      <p className="text-[#a1a1aa] text-xs leading-relaxed">{cert.org}</p>
+                    </div>
+                  </div>
+                  <div className="sm:pl-0 flex flex-col items-start sm:items-end gap-1.5 shrink-0">
+                    <span className="bg-[#0d1f0f] text-[#4ade80] text-[10px] px-2.5 py-0.5 rounded-full border border-[#14532d] font-medium flex items-center gap-1">
+                      <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                      Verify Certificate
+                    </span>
+                    <p className="font-mono text-xs text-[#a1a1aa]">Issued {cert.issued}</p>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {(activeTab === "All" || activeTab === "Hackathons") && (
+        <div className="mb-12">
+          {/* Hackathons Section */}
+          <SectionHeader title="Hackathons" />
+          <div className="flex flex-col gap-4 mt-2">
+            {([
+              { title: "Nirvana Summer Hackathon 2025", desc: "", badge: "Runner Up", color: "text-[#818cf8]", bg: "bg-[#1e1b4b]", border: "border-[#312e81]", certUrl: null },
+              { title: "PyTorch x AMD Hackathon", desc: "", badge: "Participant", color: "text-[#a1a1aa]", bg: "bg-[#161618]", border: "border-[#232326]", certUrl: "/Vishal_Saini.pdf" },
+              { title: "Commit to Change", desc: "AI Agents hackathon by Commet", badge: "Participant", color: "text-[#a1a1aa]", bg: "bg-[#161618]", border: "border-[#232326]", certUrl: null }
+            ] as { title: string; desc: string; badge: string; color: string; bg: string; border: string; certUrl: string | null }[]).map((hack, index) => {
+              const CardWrapper = hack.certUrl ? "a" : "div";
+              const wrapperProps = hack.certUrl
+                ? { href: hack.certUrl, target: "_blank", rel: "noopener noreferrer" }
+                : {};
+              return (
+                <CardWrapper
+                  key={index}
+                  {...(wrapperProps as object)}
+                  className="border border-dashed border-[#232326] p-4 sm:p-5 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors hover:bg-[#111111]/50 hover:border-[#52525B] cursor-pointer group"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-[#161618] rounded-lg border border-[#232326] flex items-center justify-center shrink-0">
+                      <span className="text-xl">🏆</span>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">{hack.title}</h3>
+                        <span className={`${hack.bg} ${hack.color} text-[10px] px-2 py-0.5 rounded-full border ${hack.border} flex items-center gap-1.5 font-medium whitespace-nowrap`}>
+                          {hack.badge}
+                        </span>
+                      </div>
+                      {hack.desc && <p className="text-[#a1a1aa] text-sm mt-0.5">{hack.desc}</p>}
+                    </div>
+                  </div>
+                  {hack.certUrl && (
+                    <div className="pl-16 sm:pl-0 flex flex-col items-start sm:items-end gap-1.5 shrink-0">
+                      <span className="bg-[#0d1f0f] text-[#4ade80] text-[10px] px-2.5 py-0.5 rounded-full border border-[#14532d] font-medium flex items-center gap-1">
+                        <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        View Certificate ↗
+                      </span>
+                    </div>
+                  )}
+                </CardWrapper>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {(activeTab === "All" || activeTab === "Projects") && (
+        <div className="mb-12">
+          {/* Projects Section */}
+          <SectionHeader title="Projects" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+            {/* Project 1 */}
+            <div className="border border-dashed border-[#232326] p-4 rounded-xl flex flex-col gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer group">
+              <div className="w-full h-32 bg-[#161618] rounded-lg border border-[#232326] overflow-hidden relative">
+                <div className="absolute inset-0 flex items-center justify-center text-[#52525B] group-hover:scale-105 transition-transform duration-300">
+                  <Image src="/avatar.png" alt="Project 1" fill className="object-cover opacity-60" />
+                </div>
+              </div>
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">E-Commerce Platform</h3>
+                  <div className="flex gap-2 text-[#a1a1aa]">
+                    <svg className="w-4 h-4 hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd"></path></svg>
+                    <svg className="w-4 h-4 hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  </div>
+                </div>
+                <p className="text-[#a1a1aa] text-xs leading-relaxed mb-3 line-clamp-2">A full-stack e-commerce solution with Next.js, Stripe, and PostgreSQL.</p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Next.js</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">TypeScript</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Tailwind CSS</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Project 2 */}
+            <div className="border border-dashed border-[#232326] p-4 rounded-xl flex flex-col gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer group">
+              <div className="w-full h-32 bg-[#161618] rounded-lg border border-[#232326] overflow-hidden relative">
+                <div className="absolute inset-0 flex items-center justify-center text-[#52525B] group-hover:scale-105 transition-transform duration-300">
+                  <Image src="/avatar.png" alt="Project 2" fill className="object-cover opacity-60" />
+                </div>
+              </div>
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">Realtime Chat App</h3>
+                  <div className="flex gap-2 text-[#a1a1aa]">
+                    <svg className="w-4 h-4 hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd"></path></svg>
+                    <svg className="w-4 h-4 hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  </div>
+                </div>
+                <p className="text-[#a1a1aa] text-xs leading-relaxed mb-3 line-clamp-2">Scalable chat app with WebSockets, Express, and Redis.</p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">React</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Node.js</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Socket.io</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {(activeTab === "All" || activeTab === "Blogs") && (
+        <div className="mb-8">
+          {/* Blogs Section */}
+          <SectionHeader title="Blogs" />
+          <div className="flex flex-col gap-4 mt-2">
+            <div className="border border-dashed border-[#232326] p-4 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer group">
+              <div className="flex gap-4">
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">How I built my portfolio</h3>
+                  <p className="text-[#a1a1aa] text-xs leading-relaxed">A deep dive into Next.js App Router and Tailwind CSS architecture.</p>
+                </div>
+              </div>
+              <div className="text-left sm:text-right font-mono text-xs text-[#a1a1aa] flex flex-col gap-1 sm:gap-0.5 shrink-0">
+                <p>12 Mar 2026</p>
+                <p>5 min read</p>
+              </div>
+            </div>
+            <div className="border border-dashed border-[#232326] p-4 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer group">
+              <div className="flex gap-4">
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">Getting Started with AI/ML</h3>
+                  <p className="text-[#a1a1aa] text-xs leading-relaxed">A beginner's guide to building your first neural network from scratch.</p>
+                </div>
+              </div>
+              <div className="text-left sm:text-right font-mono text-xs text-[#a1a1aa] flex flex-col gap-1 sm:gap-0.5 shrink-0">
+                <p>05 Feb 2026</p>
+                <p>8 min read</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="w-full flex items-center justify-between border-t border-dashed border-[#232326] pt-8 mt-4 text-[#a1a1aa] text-xs font-mono">
+        <p className="flex items-center gap-1">Built with <Heart className="w-3 h-3 text-orange-500 fill-orange-500" /> by Vishal</p>
+        <div className="flex items-center gap-2">
+          <span className="flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-green-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+          </span>
+          <p>1,234 views</p>
+        </div>
+      </div>
+
+    </main>
+  );
+}
