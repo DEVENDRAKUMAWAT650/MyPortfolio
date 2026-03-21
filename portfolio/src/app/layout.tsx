@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Great_Vibes } from "next/font/google";
 import "./globals.css";
+import StarBackground from "../components/StarBackground";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -9,6 +10,12 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const greatVibes = Great_Vibes({
+  weight: "400",
+  variable: "--font-great-vibes",
   subsets: ["latin"],
 });
 
@@ -25,9 +32,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-[#000000] text-white flex flex-col items-center py-14 px-4 sm:px-6 selection:bg-[#232326] selection:text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} ${greatVibes.variable} antialiased min-h-screen bg-[#000000] text-white flex flex-col items-center selection:bg-[#232326] selection:text-white`}
       >
-        <div className="w-full max-w-[650px] space-y-4">
+        <StarBackground />
+        <div className="w-full max-w-[650px] space-y-4 min-h-screen border border-dashed border-[#232326] bg-black/10 px-4 py-14 sm:px-6">
           {children}
         </div>
       </body>
