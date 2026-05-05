@@ -90,7 +90,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col gap-1 items-center md:items-start mt-2 w-full text-center md:text-left">
             <h1 className="text-2xl font-bold flex items-center justify-center md:justify-start gap-2">
-              Vishal Saini <span className="text-xl">💪</span>
+              Vishal Saini <span className="text-xl">🤟</span>
             </h1>
             <p className="text-[#a1a1aa] font-mono text-[15px] mb-2">@its_Vish</p>
             <div className="flex flex-col gap-2.5 text-[#a1a1aa] text-sm mt-1 border-t border-dashed border-[#232326] pt-4 w-full">
