@@ -118,7 +118,7 @@ export default function Home() {
                   GitHub
                 </a>
               </div>
-              <a href="/Vishal_Saini.pdf" target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-[#161618] border border-[#232326] hover:border-[#52525B] px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-[#1f1f22] transition-all text-[#a1a1aa] hover:text-white mt-1">
+              <a href="https://drive.google.com/file/d/1IuhUuDqRUl3GMRlxAcODkEX9-xE0Zhsy/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-[#161618] border border-[#232326] hover:border-[#52525B] px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-[#1f1f22] transition-all text-[#a1a1aa] hover:text-white mt-1">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 Resume
               </a>
@@ -383,52 +383,60 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
             {/* Project 1 */}
             <div className="border border-dashed border-[#232326] p-4 rounded-xl flex flex-col gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer group">
-              <div className="w-full h-32 bg-gradient-to-br from-[#161618] to-[#0A0A0A] rounded-lg border border-[#232326] overflow-hidden relative group-hover:border-[#52525B] transition-colors">
-                <div className="absolute inset-0 flex items-center justify-center text-[#52525B] group-hover:scale-110 group-hover:text-white/20 transition-all duration-500">
-                  <svg className="w-12 h-12 opacity-40 backdrop-blur-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
-                </div>
+              <div className="w-full h-48 bg-white rounded-lg border border-[#232326] overflow-hidden relative group-hover:border-[#52525B] transition-colors flex items-center justify-center">
+                <img
+                  src="/user_service_architecture.png"
+                  alt="Scalable User Service Architecture Diagram"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-30 group-hover:opacity-10 transition-opacity duration-500" />
               </div>
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">E-Commerce Platform</h3>
+                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">Scalable User Service</h3>
                   <div className="flex gap-2 text-[#a1a1aa]">
-                    <svg className="w-4 h-4 hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd"></path></svg>
-                    <svg className="w-4 h-4 hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    <a href="https://github.com/itsVish16/Scalable_User_Service" target="_blank" rel="noopener noreferrer">
+                      <svg className="w-4 h-4 hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd"></path></svg>
+                    </a>
                   </div>
                 </div>
-                <p className="text-[#a1a1aa] text-xs leading-relaxed mb-3 line-clamp-2">A full-stack e-commerce solution with Next.js, Stripe, and PostgreSQL.</p>
+                <p className="text-[#a1a1aa] text-xs leading-relaxed mb-3 line-clamp-2">A production-grade, high-performance User Microservice built with FastAPI, PostgreSQL, and Redis.</p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Next.js</span>
-                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">TypeScript</span>
-                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Tailwind CSS</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">FastAPI</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">PostgreSQL</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Redis</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Docker</span>
                 </div>
               </div>
             </div>
 
             {/* Project 2 */}
             <div className="border border-dashed border-[#232326] p-4 rounded-xl flex flex-col gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer group">
-              <div className="w-full h-32 bg-gradient-to-br from-[#161618] to-[#0A0A0A] rounded-lg border border-[#232326] overflow-hidden relative group-hover:border-[#52525B] transition-colors">
-                <div className="absolute inset-0 flex items-center justify-center text-[#52525B] group-hover:scale-110 group-hover:text-white/20 transition-all duration-500">
-                  <svg className="w-12 h-12 opacity-40 backdrop-blur-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
-                  </svg>
-                </div>
+              <div className="w-full h-48 bg-white rounded-lg border border-[#232326] overflow-hidden relative group-hover:border-[#52525B] transition-colors flex items-center justify-center">
+                <img
+                  src="/rag_architecture.png"
+                  alt="RAG Chatbot Architecture"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-30 group-hover:opacity-10 transition-opacity duration-500" />
               </div>
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">Realtime Chat App</h3>
+                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">RAG Chatbot</h3>
                   <div className="flex gap-2 text-[#a1a1aa]">
-                    <svg className="w-4 h-4 hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd"></path></svg>
-                    <svg className="w-4 h-4 hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    <a href="https://github.com/itsVish16/RAG" target="_blank" rel="noopener noreferrer">
+                      <svg className="w-4 h-4 hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd"></path></svg>
+                    </a>
                   </div>
                 </div>
-                <p className="text-[#a1a1aa] text-xs leading-relaxed mb-3 line-clamp-2">Scalable chat app with WebSockets, Express, and Redis.</p>
+                <p className="text-[#a1a1aa] text-xs leading-relaxed mb-3 line-clamp-2">A production-grade RAG pipeline featuring Qdrant vector search, Redis caching, and Opik LLM monitoring with Mistral.</p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">React</span>
-                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Node.js</span>
-                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Socket.io</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">FastAPI</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Qdrant</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Redis</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">LangChain</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Mistral</span>
+                  <span className="bg-[#161618] text-[#a1a1aa] text-[10px] px-2 py-0.5 rounded-sm">Opik</span>
                 </div>
               </div>
             </div>
@@ -444,8 +452,8 @@ export default function Home() {
             <Link href="/blogs/how-i-built-my-portfolio" className="border border-dashed border-[#232326] p-4 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer group">
               <div className="flex gap-4">
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">How I built my portfolio</h3>
-                  <p className="text-[#a1a1aa] text-xs leading-relaxed">A deep dive into Next.js App Router and Tailwind CSS architecture.</p>
+                  <h3 className="text-white font-medium text-[15px] group-hover:underline underline-offset-4 decoration-[#52525B]">How to to fine tune Open Source Models on AMD GPUs</h3>
+                  <p className="text-[#a1a1aa] text-xs leading-relaxed">A deep dive into fine tuning of open source model on AMD Mi300x GPU.</p>
                 </div>
               </div>
               <div className="text-left sm:text-right font-mono text-xs text-[#a1a1aa] flex flex-col gap-1 sm:gap-0.5 shrink-0">
