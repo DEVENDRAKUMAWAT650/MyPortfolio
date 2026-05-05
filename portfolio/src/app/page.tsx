@@ -79,7 +79,7 @@ export default function Home() {
         </div>
         <div className="flex flex-col gap-1.5 mt-1 sm:mt-2 items-start">
           <h1 className="text-[24px] font-bold flex items-center gap-2 leading-none">
-            Vishal Saini <span className="text-xl">💪</span>
+            Vishal Saini <span className="text-xl">🤟</span>
           </h1>
           <p className="text-[#a1a1aa] font-mono text-sm mb-1 tracking-wide">@its_Vish</p>
           <div className="flex flex-wrap items-center gap-3 text-[#a1a1aa] font-mono text-xs">
@@ -99,7 +99,7 @@ export default function Home() {
           Hey! I&apos;m an <strong className="text-white font-medium">AI/ML Engineer</strong> who loves turning research into real products. I work with <strong className="text-white font-medium inline-flex items-center gap-1">🔥 PyTorch</strong> and <strong className="text-white font-medium">Scikit-Learn</strong> to build and train models, and I&apos;m deep into <strong className="text-white font-medium">LangChain</strong> &amp; <strong className="text-white font-medium">RAG</strong> pipelines for production-grade AI agents.
         </p>
         <p className="text-justify sm:text-left">
-          On the backend I ship fast, scalable APIs with <strong className="text-white font-medium inline-flex items-center gap-1">⚡ FastAPI</strong> backed by <strong className="text-white font-medium">PostgreSQL</strong> and <strong className="text-white font-medium">Redis</strong>, deployed on <strong className="text-white font-medium inline-flex items-center gap-1">☁️ AWS</strong> via <strong className="text-white font-medium">Docker</strong>. I write clean <strong className="text-white font-medium">Python</strong> and <strong className="text-white font-medium">C++</strong>, wrangle data with <strong className="text-white font-medium">NumPy &amp; Pandas</strong>, and live on the <strong className="text-white font-medium">_ terminal</strong> most of the day.
+          On the backend I ship fast, scalable APIs with <strong className="text-white font-medium inline-flex items-center gap-1">⚡ FastAPI</strong> backed by <strong className="text-white font-medium">PostgreSQL</strong> and <strong className="text-white font-medium">Redis</strong>, deployed on <strong className="text-white font-medium inline-flex items-center gap-1">☁️ AWS</strong> via <strong className="text-white font-medium">Docker</strong>. I write clean <strong className="text-white font-medium">Python</strong> and <strong className="text-white font-medium">C++</strong>, wrangle data with <strong className="text-white font-medium">NumPy &amp; Pandas</strong>, and I ❤️  <strong className="text-white font-medium">GPUs</strong>.
         </p>
       </div>
 
@@ -144,7 +144,7 @@ export default function Home() {
       {/* Skills Section */}
       <div className="mb-12">
         <SectionHeader title="My Skills" />
-        <div 
+        <div
           className="relative w-full overflow-hidden mt-4 pb-2 pt-2 flex flex-col gap-3"
           style={{ maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)", WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)" }}
         >
@@ -184,8 +184,8 @@ export default function Home() {
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${activeTab === tab
-                ? "bg-white text-black"
-                : "bg-[#111111] text-[#a1a1aa] hover:bg-[#232326] hover:text-white border border-[#232326]"
+              ? "bg-white text-black"
+              : "bg-[#111111] text-[#a1a1aa] hover:bg-[#232326] hover:text-white border border-[#232326]"
               }`}
           >
             {tab}
@@ -208,14 +208,14 @@ export default function Home() {
                   <h3 className="text-white font-medium text-[15px] hover:underline underline-offset-4 decoration-[#52525B]">Brudite Private Limited</h3>
                   <span className="text-[#52525B] text-xs">↗</span>
                   <span className="bg-[#052e16] text-[#22c55e] text-[10px] px-2 py-0.5 rounded-full border border-[#14532d] flex items-center gap-1.5 font-medium">
-                    <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full"></span> Ongoing
+                    <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full"></span> Completed
                   </span>
                 </div>
                 <p className="text-[#a1a1aa] text-sm mt-0.5">Associate intern</p>
               </div>
             </div>
             <div className="text-left sm:text-right font-mono text-xs text-[#a1a1aa] flex flex-col gap-1 sm:gap-0.5 pl-16 sm:pl-0">
-              <p>Present</p>
+              <p>Jun 2025 - Aug 2025</p>
               <p>India</p>
             </div>
           </div>
@@ -314,7 +314,7 @@ export default function Home() {
                     <p className="text-[#a1a1aa] text-xs leading-relaxed">{cert.org}</p>
                     <p className="text-[#a1a1aa] text-xs leading-relaxed mt-2 line-clamp-3">{cert.desc}</p>
                   </div>
-                  
+
                   <div className="flex items-center mt-2 w-full gap-2">
                     <span className="bg-[#161618] text-[#a1a1aa] font-mono text-[10px] px-2 py-0.5 rounded-sm border border-[#232326]">Issued {cert.issued}</span>
                     <span className="bg-[#0d1f0f] text-[#4ade80] text-[10px] px-2 py-0.5 rounded-sm border border-[#14532d] ml-auto">Verified</span>
@@ -382,9 +382,11 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
             {/* Project 1 */}
             <div className="border border-dashed border-[#232326] p-4 rounded-xl flex flex-col gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer group">
-              <div className="w-full h-32 bg-[#161618] rounded-lg border border-[#232326] overflow-hidden relative">
-                <div className="absolute inset-0 flex items-center justify-center text-[#52525B] group-hover:scale-105 transition-transform duration-300">
-                  <Image src="/avatar.png" alt="Project 1" fill className="object-cover opacity-60" />
+              <div className="w-full h-32 bg-gradient-to-br from-[#161618] to-[#0A0A0A] rounded-lg border border-[#232326] overflow-hidden relative group-hover:border-[#52525B] transition-colors">
+                <div className="absolute inset-0 flex items-center justify-center text-[#52525B] group-hover:scale-110 group-hover:text-white/20 transition-all duration-500">
+                  <svg className="w-12 h-12 opacity-40 backdrop-blur-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
                 </div>
               </div>
               <div>
@@ -406,9 +408,11 @@ export default function Home() {
 
             {/* Project 2 */}
             <div className="border border-dashed border-[#232326] p-4 rounded-xl flex flex-col gap-4 transition-colors hover:bg-[#111111]/50 cursor-pointer group">
-              <div className="w-full h-32 bg-[#161618] rounded-lg border border-[#232326] overflow-hidden relative">
-                <div className="absolute inset-0 flex items-center justify-center text-[#52525B] group-hover:scale-105 transition-transform duration-300">
-                  <Image src="/avatar.png" alt="Project 2" fill className="object-cover opacity-60" />
+              <div className="w-full h-32 bg-gradient-to-br from-[#161618] to-[#0A0A0A] rounded-lg border border-[#232326] overflow-hidden relative group-hover:border-[#52525B] transition-colors">
+                <div className="absolute inset-0 flex items-center justify-center text-[#52525B] group-hover:scale-110 group-hover:text-white/20 transition-all duration-500">
+                  <svg className="w-12 h-12 opacity-40 backdrop-blur-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                  </svg>
                 </div>
               </div>
               <div>

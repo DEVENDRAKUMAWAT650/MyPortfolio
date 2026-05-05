@@ -35,7 +35,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${greatVibes.variable} antialiased min-h-screen bg-[#000000] text-white flex flex-col items-center selection:bg-[#232326] selection:text-white`}
       >
         <StarBackground />
-        <div className="w-full max-w-[650px] space-y-4 min-h-screen border border-dashed border-[#232326] bg-black/10 px-4 py-14 sm:px-6">
+        <div className="w-full max-w-[670px] space-y-4 min-h-screen border-l border-r border-dashed border-[#232326] px-4 py-14 sm:px-8 text-base">
           {children}
         </div>
       </body>
