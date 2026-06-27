@@ -20,8 +20,8 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Vishal Saini | AI/ML Engineer",
-  description: "AI/ML Engineer passionate about Deep Learning and AI Agents.",
+  title: "Devendra Kumawat | AWS AI/ML Intern & Full Stack Developer",
+  description: "Portfolio of Devendra Kumawat - Frontend Developer, Full Stack Developer, AWS AI/ML Engineer, and Data Scientist.",
 };
 
 export default function RootLayout({
