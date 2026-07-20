@@ -282,7 +282,7 @@ export default function Home() {
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-white font-medium text-[15px] hover:underline underline-offset-4 decoration-[#52525B]">Arya College of Engineering</h3>
-                  <span className="bg-[#1e1b4b] text-[#818cf8] text-[10px] px-2 py-0.5 rounded-full border border-[#312e81] flex items-center gap-1.5 font-medium">CGPA: 8.9/10</span>
+                  <span className="bg-[#1e1b4b] text-[#818cf8] text-[10px] px-2 py-0.5 rounded-full border border-[#312e81] flex items-center gap-1.5 font-medium">CGPA: 9.3/10</span>
                 </div>
                 <p className="text-[#a1a1aa] text-sm mt-0.5 font-medium">B.Tech in Computer Science (Artificial Intelligence)</p>
               </div>
